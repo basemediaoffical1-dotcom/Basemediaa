@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html data-bm-auto lang="en">
+<head><style id="bm-bg0">html{background:#000}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Mediaa - Process</title>
+    
+    
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+    <style type="text/css">@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(../cf-fonts/s/instrument-serif/5.2.8/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(../cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(../cf-fonts/s/instrument-serif/5.2.8/latin/400/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(../cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+    <style>
+        wistia-player[media-id='ryzcp676l2']:not(:defined) {
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/ryzcp676l2/swatch');
+            display: block;
+            filter: blur(5px);
+        }
+
+        :root {
+            --bg: #000000;
+            --panel: rgba(255, 255, 255, 0.04);
+            --panel-strong: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f5f5f7;
+            --muted: #86868b;
+            --orange: #fb8815;
+            --navy: #1d224c;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Satoshi", "Inter", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.menu-locked { overflow: hidden; }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(90px);
+            opacity: 0.35;
+        }
+
+        body::before {
+            top: -160px; left: -180px; width: 420px; height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(251,136,21,0.7) 0%, transparent 58%), radial-gradient(circle at 70% 70%, rgba(29,34,76,0.65) 0%, transparent 60%);
+            animation: float-glow 16s ease-in-out infinite;
+        }
+
+        body::after {
+            right: -140px; bottom: 10%; width: 360px; height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(29,34,76,0.8) 0%, transparent 55%), radial-gradient(circle at 70% 70%, rgba(251,136,21,0.5) 0%, transparent 58%);
+            animation: float-glow 19s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-glow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.08); }
+        }
+
+        main, footer { position: relative; z-index: 1; }
+
+        .minimal-nav {
+            position: relative; z-index: 10;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            width: min(1200px, calc(100% - 32px)); min-height: 72px; margin: 0 auto;
+        }
+
+        .nav-logo { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+
+        .nav-links { display: flex; align-items: center; gap: 8px; }
+
+        .minimal-nav .nav-link {
+            color: #fff; font-size: 14px; font-weight: 500; text-decoration: none;
+            letter-spacing: -0.02em; padding: 8px 10px; border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .minimal-nav .nav-link:hover { color: #fff; background: rgba(255,255,255,0.04); }
+
+        .book-call-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 42px; padding: 0 16px; border-radius: 10px;
+            background: var(--orange); color: #111;
+            font-size: 14px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none;
+        }
+
+        .mobile-fab-toggle {
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            width: 46px; height: 46px; padding: 0; margin-left: auto;
+            border: 1px solid rgba(251,136,21,0.22); border-radius: 14px;
+            background: linear-gradient(180deg, rgba(20,20,20,0.96), rgba(10,10,10,0.96));
+            box-shadow: 0 16px 30px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.05);
+            color: var(--orange); cursor: pointer;
+        }
+
+        .mobile-fab-toggle span {
+            display: block; width: 18px; height: 2px; margin: 2px 0;
+            border-radius: 999px; background: currentColor;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .minimal-nav.menu-open .mobile-fab-toggle span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+        .minimal-nav.menu-open .mobile-fab-toggle span:nth-child(2) { opacity: 0; }
+        .minimal-nav.menu-open .mobile-fab-toggle span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none; max-height: 0; overflow: hidden; opacity: 0;
+            transition: max-height 0.28s ease, opacity 0.2s ease, padding 0.2s ease;
+        }
+
+        .mobile-menu-panel {
+            width: min(1200px, calc(100% - 32px)); margin: 0 auto; padding: 0;
+            border-radius: 18px; background: rgba(12,12,12,0.92);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            display: grid; gap: 6px;
+        }
+
+        .mobile-menu-link, .mobile-menu-cta {
+            display: block; padding: 14px 16px; color: var(--text);
+            text-decoration: none; font-size: 15px; font-weight: 500;
+            letter-spacing: -0.02em; border-radius: 12px;
+        }
+
+        .mobile-menu-link:hover, .mobile-menu-cta:hover { background: rgba(255,255,255,0.04); }
+
+        .mobile-menu-cta {
+            margin-top: 4px; background: var(--orange); color: #111; font-weight: 700; text-align: center;
+        }
+
+        .container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+        .narrow { width: min(860px, 100%); margin: 0 auto; }
+
+        section { position: relative; padding: 76px 0; }
+
+        .section-tag {
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-bottom: 16px; padding: 7px 12px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03); color: var(--text);
+            font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+        }
+
+        .section-title {
+            margin: 0 0 12px; text-align: center;
+            font-size: clamp(1.9rem, 3.2vw, 2.85rem); line-height: 1.02;
+            letter-spacing: -0.05em; font-weight: 500;
+        }
+
+        .section-copy {
+            margin: 0 auto; max-width: 640px;
+            color: var(--muted); text-align: center; font-size: 1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--orange), var(--navy), var(--orange));
+            background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: var(--orange);
+            animation: text-shine 4s linear infinite;
+        }
+
+        .accent-serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--orange); }
+
+        @keyframes text-shine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero {
+            min-height: calc(100vh - 72px); display: flex; align-items: center;
+            justify-content: center; padding-top: 44px; overflow: hidden;
+        }
+
+        .hero .glow-container {
+            position: absolute; top: 18%; left: 50%; transform: translate(-50%, -50%);
+            width: 620px; height: 420px; z-index: 0; pointer-events: none;
+        }
+
+        .hero .glow-sphere {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; background: transparent;
+        }
+
+        .hero .glow-sphere::before {
+            content: ""; position: absolute; width: 200%; height: 200%;
+            top: -50%; left: -50%;
+            background: radial-gradient(circle at 30% 30%, rgba(251,136,21,0.5) 0%, transparent 40%), radial-gradient(circle at 70% 70%, rgba(29,34,76,0.6) 0%, transparent 40%);
+            animation: dance-glow 12s ease-in-out infinite; filter: blur(60px);
+        }
+
+        @keyframes dance-glow {
+            0%, 100% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 0.6; }
+            16% { transform: translate(30px,-40px) scale(1.1) rotate(45deg); opacity: 0.9; }
+            33% { transform: translate(-20px,-60px) scale(0.95) rotate(90deg); opacity: 0.5; }
+            50% { transform: translate(-50px,-20px) scale(1.05) rotate(180deg); opacity: 0.8; }
+            66% { transform: translate(20px,30px) scale(1.15) rotate(270deg); opacity: 1; }
+            83% { transform: translate(40px,-10px) scale(0.9) rotate(315deg); opacity: 0.7; }
+        }
+
+        .hero-content { position: relative; z-index: 1; text-align: center; }
+
+        .hero-title {
+            margin: 0 auto 16px; max-width: 860px;
+            font-size: clamp(2.55rem, 4.3vw, 3.75rem);
+            line-height: 1; letter-spacing: -0.05em; font-weight: 500;
+        }
+
+        .hero-subtitle {
+            max-width: 780px; margin: 0 auto 24px;
+            color: var(--muted); font-size: clamp(0.98rem, 1.6vw, 1.04rem);
+        }
+
+        .hero-video-shell {
+            position: relative; width: min(860px, 100%); margin: 0 auto 26px;
+            border-radius: 26px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.35);
+        }
+
+        .hero-video-shell::before { content: ""; display: block; padding-top: 56.25%; }
+
+        .hero-video-shell iframe, .hero-video-shell wistia-player {
+            position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+        .primary-button, .secondary-button {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 50px; padding: 0 22px; border-radius: 12px;
+            font-size: 14px; font-weight: 700; letter-spacing: -0.02em;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .primary-button { background: var(--orange); color: #111; box-shadow: 0 14px 30px rgba(251,136,21,0.2); }
+        .secondary-button { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text); }
+        .primary-button:hover, .secondary-button:hover { transform: translateY(-2px); }
+
+        .testimonials-grid { margin-top: 34px; column-count: 3; column-gap: 18px; }
+
+        .testimonial-card {
+            display: inline-block; width: 100%; margin: 0 0 18px; break-inside: avoid;
+            padding: 24px; border-radius: 22px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px); border-color: rgba(251,136,21,0.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        }
+
+        .testimonial-stars { margin-bottom: 14px; color: var(--orange); font-size: 1.12rem; letter-spacing: 0.2em; }
+        .testimonial-text { margin: 0 0 20px; color: rgba(255,255,255,0.88); font-size: 0.96rem; line-height: 1.65; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+        .avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(251,136,21,0.95), rgba(29,34,76,0.9));
+            flex-shrink: 0;
+        }
+
+        .author-meta { display: flex; flex-direction: column; gap: 2px; }
+        .author-meta strong { color: var(--text); font-size: 0.98rem; }
+        .author-meta span { color: var(--muted); font-size: 0.9rem; }
+
+        .case-studies-shell { display: grid; gap: 22px; margin-top: 34px; }
+
+        .case-card {
+            display: grid; grid-template-columns: minmax(0, 1.2fr) 280px; gap: 26px;
+            align-items: center; padding: 30px; border-radius: 26px;
+            background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .case-title {
+            margin: 0 0 16px; font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+            line-height: 1.1; letter-spacing: -0.03em; font-weight: 500;
+        }
+
+        .case-description { margin: 0 0 28px; color: var(--muted); font-size: 1rem; }
+        .short-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+        .stat-group { display: flex; flex-direction: column; gap: 4px; }
+        .stat-value { font-size: clamp(1.55rem, 2.4vw, 2.1rem); font-weight: 700; line-height: 1; }
+        .stat-label { color: var(--muted); font-size: 0.92rem; }
+
+        .case-video {
+            position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 24px;
+            overflow: hidden; background: #000;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        .case-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        .how-grid, .offers-grid { display: grid; gap: 22px; }
+
+        .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 36px; }
+
+        .how-card {
+            position: relative; padding: 28px 22px 24px; border-radius: 24px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .step-number {
+            display: inline-grid; place-items: center; width: 42px; height: 42px;
+            margin-bottom: 20px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), #ffb15c); color: #111;
+            font-weight: 800; box-shadow: 0 10px 20px rgba(251,136,21,0.25);
+        }
+
+        .how-icon { width: 128px; height: 128px; object-fit: contain; margin: 0 auto 20px; display: block; }
+        .how-card h3 { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.25; font-weight: 500; }
+        .how-card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+        .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 42px; }
+
+        .offer-card {
+            position: relative; padding: 34px; border-radius: 30px;
+            background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden; display: flex; flex-direction: column; min-height: 100%;
+        }
+
+        .offer-card::before {
+            content: ""; position: absolute; inset: auto -40px -60px auto;
+            width: 180px; height: 180px; border-radius: 50%;
+            filter: blur(60px); opacity: 0.25;
+        }
+
+        .offer-card.youtube::before { background: rgba(29,34,76,0.95); }
+        .offer-card.creatives::before { background: rgba(251,136,21,0.8); }
+
+        .offer-badge {
+            display: inline-flex; align-items: center; margin-bottom: 14px;
+            padding: 7px 12px; border-radius: 999px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.8); font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em;
+        }
+
+        .offer-card h3 { margin: 0 0 10px; font-size: clamp(1.55rem, 2.5vw, 2.15rem); line-height: 1.02; font-weight: 500; }
+        .offer-tagline { margin: 0 0 24px; color: var(--muted); max-width: 480px; }
+
+        .offer-features { list-style: none; padding: 0; margin: 0 0 26px; }
+
+        .offer-features li {
+            position: relative; padding-left: 18px; color: rgba(255,255,255,0.86); margin-bottom: 12px;
+        }
+
+        .offer-features li::before {
+            content: ""; position: absolute; top: 10px; left: 0;
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--orange); box-shadow: 0 0 0 4px rgba(251,136,21,0.15);
+        }
+
+        .offer-card .primary-button { width: 100%; margin-top: auto; }
+
+        #offers .section-title { max-width: 16ch; margin-left: auto; margin-right: auto; }
+
+        #offers .offers-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.14fr) minmax(0, 0.92fr); align-items: center; }
+        #offers .offer-card.side { margin-top: 36px; }
+
+        #offers .offer-card.featured {
+            padding: 42px 38px 38px; transform: translateY(-18px);
+            border-color: rgba(251,136,21,0.24);
+            background: linear-gradient(180deg, rgba(28,18,7,0.92), rgba(12,12,12,0.94)), rgba(255,255,255,0.05);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.36);
+        }
+
+        #offers .offer-card.featured .offer-badge {
+            background: rgba(251,136,21,0.16); border-color: rgba(251,136,21,0.28); color: #ffd7a8;
+        }
+
+        #offers .offer-card.starter::before { background: rgba(29,34,76,0.95); }
+        #offers .offer-card.featured::before { background: rgba(251,136,21,0.86); }
+        #offers .offer-card.authority::before { background: rgba(102,110,255,0.78); }
+
+        #offers .offer-features li.bonus-feature { color: #fff0d6; font-weight: 700; }
+        #offers .offer-features li.bonus-feature::before { background: #ffd07c; box-shadow: 0 0 0 4px rgba(255,208,124,0.18); }
+
+        .faq-shell { max-width: 860px; margin: 34px auto 0; display: grid; gap: 12px; }
+
+        .faq-shell details {
+            border-radius: 24px; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            overflow: hidden; transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+        }
+
+        .faq-shell details[open] { background: rgba(255,255,255,0.06); border-color: rgba(251,136,21,0.22); }
+
+        .faq-shell summary {
+            list-style: none; cursor: pointer; padding: 20px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 18px;
+            font-size: 18px; font-weight: 500; letter-spacing: -0.02em;
+            line-height: 1.5; transition: color 0.2s ease;
+        }
+
+        .faq-shell summary::-webkit-details-marker { display: none; }
+
+        .faq-panel {
+            height: 0; overflow: hidden;
+            transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: height;
+        }
+
+        .faq-plus {
+            position: relative; width: 32px; height: 32px; border-radius: 50%;
+            flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .faq-plus::before, .faq-plus::after {
+            content: ""; position: absolute; top: 50%; left: 50%;
+            width: 12px; height: 2px; border-radius: 999px;
+            background: rgba(255,255,255,0.94);
+            transform: translate(-50%, -50%); transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+        .faq-shell details[open] .faq-plus::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg) scaleX(0); }
+
+        .faq-content {
+            padding: 0 24px 22px; color: rgba(255,255,255,0.72);
+            font-size: 15px; line-height: 1.65; max-width: 720px;
+            opacity: 0.78; transform: translateY(-8px);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+        }
+
+        .faq-shell details[open] .faq-content { opacity: 1; transform: translateY(0); }
+
+        .cta-shell { text-align: center; }
+        .cta-shell p { margin: 0 auto 26px; max-width: 620px; color: var(--muted); font-size: 1.05rem; }
+
+        @media (max-width: 1080px) {
+            .testimonials-grid { column-count: 2; }
+            .how-grid, .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #offers .offers-grid { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr) minmax(0, 0.96fr); }
+            #offers .offer-card.side { margin-top: 28px; }
+            .case-card { grid-template-columns: minmax(0, 1fr) 240px; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            .minimal-nav { position: sticky; top: 0; background: rgba(0,0,0,0.95); border-bottom: 1px solid rgba(255,255,255,0.08); }
+            .nav-container { width: min(1200px, calc(100% - 20px)); min-height: 68px; gap: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+            .nav-logo { font-size: 12px; padding-top: 0; }
+            .mobile-fab-toggle, .mobile-menu { display: block; }
+            .mobile-fab-toggle { display: inline-flex; position: static; margin-left: auto; z-index: 4; }
+            .minimal-nav.menu-open .mobile-fab-toggle { background: linear-gradient(180deg, rgba(28,21,10,0.98), rgba(16,12,7,0.98)); border-color: rgba(251,136,21,0.45); }
+            .minimal-nav.menu-open .mobile-menu { max-height: 260px; opacity: 1; padding: 0 0 14px; }
+            .mobile-menu-panel { width: min(1200px, calc(100% - 20px)); padding: 10px; border-radius: 16px; background: linear-gradient(180deg, rgba(18,18,18,0.98), rgba(10,10,10,0.98)); box-shadow: 0 22px 44px rgba(0,0,0,0.34); gap: 8px; }
+            .nav-links { display: none; }
+            .book-call-btn { display: none; }
+            .mobile-menu-link, .mobile-menu-cta { padding: 14px 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); font-size: 14px; }
+            .mobile-menu-cta { margin-top: 2px; background: var(--orange); color: #111; font-weight: 700; text-align: center; border-color: rgba(251,136,21,0.2); }
+            .hero { min-height: auto; padding-top: 32px; padding-bottom: 36px; }
+            .hero .glow-container { width: 420px; height: 280px; top: 12%; }
+            .section-title { font-size: clamp(1.6rem, 7.6vw, 2.1rem); line-height: 1.05; }
+            .section-copy { max-width: 100%; font-size: 0.92rem; }
+            .section-tag { margin-bottom: 12px; font-size: 10px; }
+            .hero-title { max-width: 100%; font-size: clamp(1.85rem, 9.8vw, 2.75rem); }
+            .hero-subtitle { margin-bottom: 20px; font-size: 0.92rem; }
+            .hero-video-shell { width: 100%; margin-bottom: 22px; border-radius: 20px; }
+            .hero-actions .primary-button { width: min(100%, 340px); }
+            .testimonials-grid { column-count: 1; }
+            .case-card, .how-grid, .offers-grid { grid-template-columns: 1fr; }
+            #offers .offers-grid { grid-template-columns: 1fr; justify-items: center; }
+            #offers .offer-card { width: 100%; }
+            #offers .offer-card.side { width: calc(100% - 28px); margin-top: 0; }
+            #offers .offer-card.featured { width: 100%; padding: 30px 24px 28px; transform: none; }
+            .case-card { padding: 22px; gap: 20px; }
+            .case-video { max-width: 260px; margin: 0 auto; }
+            .testimonial-card, .how-card, .offer-card { padding: 20px; border-radius: 22px; }
+            #offers .offer-card.featured { padding: 30px 24px 28px; }
+            .testimonial-text { font-size: 0.92rem; }
+            .how-grid, .offers-grid { gap: 16px; }
+            .how-icon { width: 120px; height: 120px; }
+            .faq-shell { margin-top: 28px; gap: 10px; }
+        }
+
+        @media (max-width: 560px) {
+            .container { width: min(1200px, calc(100% - 20px)); }
+            section { padding: 52px 0; }
+            .hero-title { font-size: clamp(1.75rem, 10.5vw, 2.3rem); letter-spacing: -0.05em; }
+            .section-title { font-size: clamp(1.5rem, 7.4vw, 1.9rem); }
+            .nav-container { min-height: 64px; padding: 8px 0; }
+            .hero { padding-top: 24px; padding-bottom: 30px; }
+            .hero-video-shell { border-radius: 18px; }
+            .case-card { padding: 20px; }
+            .short-stats { gap: 16px; }
+            .testimonial-card, .how-card, .offer-card { padding: 18px; }
+            #offers .offer-card.side { width: calc(100% - 18px); }
+            #offers .offer-card.featured { padding: 26px 20px 24px; }
+            .how-icon { width: 112px; height: 112px; }
+            .faq-shell summary { padding: 18px 18px; font-size: 15px; }
+            .faq-content { padding: 0 18px 18px; }
+        }
+    </style>
+    <style>body::before, body::after { display: none !important; }</style>
+    <style>#case-studies{display:none;}</style>
+<style>
+
+        .pain-grid,
+        .fix-grid,
+        .process-grid,
+        .offers-grid {
+            display: grid;
+            gap: 22px;
+        }
+
+        .glass-section {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            backdrop-filter: none;
+        }
+
+        .pain-grid,
+        .fix-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 36px;
+        }
+
+        .insight-card {
+            position: relative;
+            padding: 24px 24px 24px 74px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .insight-card::before {
+            content: "";
+            position: absolute;
+            inset: -40% auto auto -10%;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.22;
+            pointer-events: none;
+        }
+
+        .insight-card.problem::before {
+            background: rgba(251, 136, 21, 0.6);
+        }
+
+        .insight-card.fix::before {
+            background: rgba(29, 34, 76, 0.8);
+        }
+
+        .insight-title {
+            margin: 0 0 12px;
+            font-size: 1.08rem;
+            line-height: 1.35;
+            font-weight: 500;
+        }
+
+        .insight-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .insight-mark {
+            position: absolute;
+            top: 24px;
+            left: 22px;
+            display: inline-grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .insight-card.problem .insight-mark {
+            background: rgba(255, 84, 84, 0.16);
+            border: 1px solid rgba(255, 84, 84, 0.34);
+            color: #ff6d6d;
+        }
+
+        .insight-card.fix .insight-mark {
+            background: rgba(101, 240, 98, 0.16);
+            border: 1px solid rgba(101, 240, 98, 0.34);
+            color: #8df98a;
+        }
+
+            .pain-grid,
+            .fix-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pain-grid,
+            .fix-grid,
+            .process-grid,
+            .offers-grid {
+                gap: 14px;
+                margin-top: 24px;
+            }
+
+            .insight-card,
+            .process-card,
+            .offer-card {
+                padding: 18px;
+                border-radius: 20px;
+            }
+
+            .insight-card {
+                padding-left: 62px;
+            }
+
+            .insight-mark {
+                top: 18px;
+                left: 16px;
+                width: 30px;
+                height: 30px;
+                font-size: 16px;
+            }
+
+            .insight-title,
+            .process-card h3 {
+                font-size: 1rem;
+            }
+
+            .insight-card p,
+            .process-card p {
+                font-size: 0.9rem;
+                line-height: 1.55;
+            }
+
+            .insight-card,
+            .process-card,
+            .offer-card {
+                padding: 16px;
+            }
+
+            .insight-card {
+                padding-left: 58px;
+            }@media (max-width:768px){.pain-grid,.fix-grid{grid-template-columns:1fr!important}}@media (min-width:769px){.pain-grid,.fix-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.insight-card{padding:24px 24px 24px 74px!important}.insight-mark{top:24px!important;left:22px!important;width:34px!important;height:34px!important;font-size:inherit!important}}</style>
+    <link rel="stylesheet" href="../bm-assets/bm.css">
+    <script src="../bm-assets/bm.js"></script>
+<style id="ads-moved-css">.hero-copy{
+            max-width: 640px;
+            margin: 0 auto 26px;
+            color: var(--muted);
+            font-size: clamp(0.98rem, 1.6vw, 1.04rem);
+        }
+.hero-actions{
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+.pain-grid,
+        .fix-grid,
+        .adsproc-grid,
+        .offers-grid{
+            display: grid;
+            gap: 22px;
+        }
+.adsproc-grid{
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin-top: 36px;
+            align-items: start;
+        }
+.adsproc-card{
+            position: relative;
+            padding: 24px 22px 22px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            min-height: 210px;
+        }
+.adsproc-num{
+            display: inline-grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), #ffb15c);
+            color: #111;
+            font-weight: 800;
+            box-shadow: 0 10px 20px rgba(251, 136, 21, 0.25);
+        }
+.adsproc-card h3{
+            margin: 0 0 10px;
+            font-size: 1.08rem;
+            line-height: 1.25;
+            font-weight: 500;
+        }
+.adsproc-card p{
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+.offers-grid{
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 36px;
+        }
+#offers .offers-grid{
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.14fr) minmax(0, 0.92fr);
+            align-items: center;
+        }
+.contact-shell{
+            padding: 0;
+            border: 0;
+            background: transparent;
+            text-align: center;
+        }
+@media (max-width: 1080px){
+            .adsproc-grid,
+            .offers-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #offers .offers-grid {
+                grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr) minmax(0, 0.96fr);
+            }}
+@media (max-width: 768px){
+
+            .offer-card,
+            .adsproc-grid,
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #offers .offers-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+            }
+
+            .hero-copy {
+                max-width: 34ch;
+                margin-bottom: 18px;
+                font-size: 0.9rem;
+            }
+
+            .hero-actions .primary-button {
+                width: auto;
+                min-width: 152px;
+                min-height: 48px;
+                padding: 0 20px;
+            }
+
+            .pain-grid,
+            .fix-grid,
+            .adsproc-grid,
+            .offers-grid {
+                gap: 14px;
+                margin-top: 24px;
+            }
+
+            .insight-card,
+            .adsproc-card,
+            .offer-card {
+                padding: 18px;
+                border-radius: 20px;
+            }
+
+            .adsproc-card {
+                min-height: auto;
+            }
+
+            .insight-title,
+            .adsproc-card h3 {
+                font-size: 1rem;
+            }
+
+            .insight-card p,
+            .adsproc-card p {
+                font-size: 0.9rem;
+                line-height: 1.55;
+            }
+
+            .adsproc-num {
+                width: 38px;
+                height: 38px;
+                margin-bottom: 14px;
+            }}
+@media (max-width: 560px){
+
+            .insight-card,
+            .adsproc-card,
+            .offer-card {
+                padding: 16px;
+            }}
+</style>
+<style id="process-glow">
+html body .hero .glow-container{top:38%!important;width:860px!important;height:540px!important;}
+html body .hero .glow-sphere::before{
+  background:
+    radial-gradient(circle closest-side at 43% 47%,rgba(251,136,21,.55) 0%,rgba(251,136,21,.34) 28%,rgba(251,136,21,.14) 58%,rgba(251,136,21,.04) 82%,rgba(251,136,21,0) 100%),
+    radial-gradient(circle closest-side at 57% 53%,rgba(45,85,200,.62) 0%,rgba(45,85,200,.38) 28%,rgba(45,85,200,.15) 58%,rgba(45,85,200,.04) 82%,rgba(45,85,200,0) 100%)!important;}
+@media (max-width:768px){html body .hero .glow-container{top:27%!important;width:560px!important;height:360px!important;}}
+</style>
+</head>
+<body>
+    <header class="minimal-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a class="nav-logo" href="../index.html">BASEMEDIAA</a>
+        <nav class="nav-links" aria-label="Main links">
+            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../process/index.html" aria-current="page">Process</a>
+            <a class="nav-link" href="../testimonials/index.html">Testimonials</a>
+        </nav>
+        <a href="https://calendly.com/basemediaasales/30min" class="book-call-btn" target="_blank" rel="noopener noreferrer">Book a Call</a>
+        <button class="mobile-fab-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-panel">
+            <a class="mobile-menu-link" href="../index.html">Home</a>
+            <a class="mobile-menu-link" href="../process/index.html">Process</a>
+            <a class="mobile-menu-link" href="../testimonials/index.html">Testimonials</a>
+            <a class="mobile-menu-cta" href="https://calendly.com/basemediaasales/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+        </div>
+    </div>
+</header>
+
+    <main>
+<section class="hero">
+            <div class="glow-container"><div class="glow-sphere"></div></div>
+            <div class="container narrow hero-content">
+                <h1 class="hero-title">We don't just create videos, we make money-proven edits that convert views <span class="highlight">into revenue</span>.</h1>
+                <p class="hero-copy">Helping brands, creators hit 1M+ views &amp; scale to $100K+ months with high-converting edits.<br>25M+ Views Generated | $900k Revenue Generated</p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="https://calendly.com/basemediaasales/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                </div>
+            </div>
+        </section>
+<section id="our-process">
+            <div class="container">
+                <div class="glass-section">
+                    <h2 class="section-title">Our Process</h2>
+                    <div class="adsproc-grid">
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">1</div>
+                            <h3>Client Onboarding</h3>
+                            <p>We gather brand details, goals, and content requirements to understand your vision and target audience.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">2</div>
+                            <h3>Content Audit &amp; Strategy</h3>
+                            <p>We review existing content, identify gaps, and create a tailored editing and growth strategy aligned with your objectives.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">3</div>
+                            <h3>Script &amp; Hook Consultation</h3>
+                            <p>We provide high-converting hooks, captions, and guidance on content structure to maximize engagement and retention.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">4</div>
+                            <h3>Dedicated Editor Assignment</h3>
+                            <p>A skilled, dedicated editor is assigned to ensure consistency, brand voice, and quality across all videos.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">5</div>
+                            <h3>Editing &amp; Enhancement</h3>
+                            <p>We perform professional edits, color grading, music integration, transitions, and other enhancements to make videos polished and ready for social media.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">6</div>
+                            <h3>Review &amp; Feedback Loop</h3>
+                            <p>Clients review the edited videos, provide feedback, and we implement revisions promptly to ensure satisfaction.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">7</div>
+                            <h3>Performance Reporting</h3>
+                            <p>We provide structured reports highlighting video performance, engagement metrics, and optimization insights.</p>
+                        </article>
+                        <article class="adsproc-card">
+                            <div class="adsproc-num">8</div>
+                            <h3>Timely Delivery &amp; Scaling Support</h3>
+                            <p>All videos are delivered on schedule, with guidance for scaling campaigns and optimizing future content for growth.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section id="ads-contact">
+            <div class="container">
+                <div class="contact-shell">
+                    <h2 class="section-title">Ready to <span class="accent-serif">scale</span> your Ads?</h2>
+                    <p class="section-copy">Book a quick call and we'll break down what kind of creative system fits your niche, offer, and testing goals best.</p>
+                    <div class="hero-actions" style="margin-top:24px;">
+                        <a class="primary-button" href="https://calendly.com/basemediaasales/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <div class="glass-section">
+                    <h2 class="section-title">This is what clients go though</h2>
+                    <div class="pain-grid">
+                        <article class="insight-card problem">
+                            <span class="insight-mark" aria-hidden="true">×</span>
+                            <h3 class="insight-title">Inefficient Growth &amp; Scaling.</h3>
+                            <p>Many brands struggle to scale effectively due to rising ad costs, declining ROI, and inconsistent content performance.</p>
+                        </article>
+                        <article class="insight-card problem">
+                            <span class="insight-mark" aria-hidden="true">×</span>
+                            <h3 class="insight-title">Unpredictable Freelancers &amp; Inconsistent Delivery.</h3>
+                            <p>Freelancers often deliver slowly, unpredictably, or with uneven quality, causing delays in brand campaigns.</p>
+                        </article>
+                        <article class="insight-card problem">
+                            <span class="insight-mark" aria-hidden="true">×</span>
+                            <h3 class="insight-title">Lack of Structured Content Strategy.</h3>
+                            <p>Clients have ideas or scripts but no clear strategy, leading to missed opportunities and underperforming content.</p>
+                        </article>
+                        <article class="insight-card problem">
+                            <span class="insight-mark" aria-hidden="true">×</span>
+                            <h3 class="insight-title">Limited Visibility &amp; Performance Tracking</h3>
+                            <p>Brands don't have systems to track video performance, engagement, or ad effectiveness, making optimization difficult.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="glass-section">
+                    <h2 class="section-title">Here&rsquo;s how we fix that for you</h2>
+                    <div class="fix-grid">
+                        <article class="insight-card fix">
+                            <span class="insight-mark" aria-hidden="true">✓</span>
+                            <h3 class="insight-title">Strategic Growth Planning</h3>
+                            <p>We perform in-depth audits, create tailored growth strategies, and provide actionable insights to maximize ROI and scaling potential.</p>
+                        </article>
+                        <article class="insight-card fix">
+                            <span class="insight-mark" aria-hidden="true">✓</span>
+                            <h3 class="insight-title">Reliable &amp; High-Speed Execution</h3>
+                            <p>Dedicated editors and priority workflows ensure fast, consistent, high-quality video delivery, eliminating delays.</p>
+                        </article>
+                        <article class="insight-card fix">
+                            <span class="insight-mark" aria-hidden="true">✓</span>
+                            <h3 class="insight-title">Proven Content Frameworks &amp; Hooks</h3>
+                            <p>We provide high-converting scripts, hooks, and editing techniques designed to boost engagement and audience retention.</p>
+                        </article>
+                        <article class="insight-card fix">
+                            <span class="insight-mark" aria-hidden="true">✓</span>
+                            <h3 class="insight-title">Systematic Tracking &amp; Performance Reporting</h3>
+                            <p>Structured reporting and content tracking allow clients to monitor performance, make informed decisions, and optimize campaigns effectively.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <div class="container">
+                <div style="text-align:center;">
+                    <p class="section-tag">How It Works</p>
+                    <h2 class="section-title">Getting started is <span class="highlight">simple.</span></h2>
+                    <p class="section-copy">You get on camera, we handle the rest.</p>
+                </div>
+                <div class="how-grid">
+                    <article class="how-card">
+                        <div class="step-number">1</div>
+                        <img class="how-icon" src="https://basemediaa.com/wp-content/uploads/2026/06/Brand_Audit.avif" alt="Brand Evaluation">
+                        <h3>Brand Evaluation</h3>
+                        <p>We systematically analyze brand identity, messaging, and customer perception to identify key strengths, uncover gaps, and determine opportunities for strategic improvement.</p>
+                    </article>
+                    <article class="how-card">
+                        <div class="step-number">2</div>
+                        <img class="how-icon" src="https://basemediaa.com/wp-content/uploads/2026/06/Content_Calendar.avif" alt="Content Mapping">
+                        <h3>Content Mapping</h3>
+                        <p>We plan and organize content in advance based on goals and audience. This helps keep posting consistent and messaging clear.</p>
+                    </article>
+                    <article class="how-card">
+                        <div class="step-number">3</div>
+                        <img class="how-icon" src="https://basemediaa.com/wp-content/uploads/2026/06/Full_Production.avif" alt="Production Management">
+                        <h3>Production Management</h3>
+                        <p>We refine and enhance client-provided footage into polished, high-quality videos. This includes editing, color grading, and adding music for a professional final result.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <div style="text-align:center;">
+                    <p class="section-tag">Frequently Asked Questions</p>
+                    <h2 class="section-title">Everything you <span class="accent-serif">need</span> to know.</h2>
+                </div>
+                <div class="faq-shell">
+                    <details open>
+                        <summary><span>What services do you offer?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">We specialize in high-quality video editing, including color grading, music integration, captions, transitions, and creating social media-ready videos optimized for engagement.</div>
+                    </details>
+                    <details>
+                        <summary><span>What differentiates you from other agencies?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Our focus is on delivering dedicated, high-quality edits with monthly performance reporting, priority turnaround, and proven winning video scripts. We do not just edit, we optimize content for growth and engagement.</div>
+                    </details>
+                    <details>
+                        <summary><span>Can you edit my pre-recorded footage?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Yes! We work with client-provided footage and turn it into polished, professional videos ready to post on social media platforms.</div>
+                    </details>
+                    <details>
+                        <summary><span>Do you provide content strategy or scripting?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">For select packages like Authority Pro, we provide proven winning video scripts to maximize engagement. For other packages, we focus on enhancing your existing content with professional edits.</div>
+                    </details>
+                    <details>
+                        <summary><span>How long does it take to get the videos back?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Delivery timelines depend on the package size, but we ensure priority editing for larger packages and maintain consistent turnaround for all projects.</div>
+                    </details>
+                    <details>
+                        <summary><span>Do you offer revisions?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Yes! We provide revisions to ensure your videos meet your standards and expectations.</div>
+                    </details>
+                    <details>
+                        <summary><span>Can you handle different types of content?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Absolutely. We edit a variety of formats including Reels, Shorts, TikTok, YouTube, and other social media content.</div>
+                    </details>
+                    <details>
+                        <summary><span>How do you ensure the quality of my videos?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">We assign a dedicated editor for mid to large packages, use advanced editing techniques, color grading, and music integration to maintain high-quality professional output.</div>
+                    </details>
+                    <details>
+                        <summary><span>How do you help improve my content's performance?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">We provide monthly performance reports showing engagement, reach, and retention metrics. This helps you track results and optimize future content.</div>
+                    </details>
+                    <details>
+                        <summary><span>Can I request a dedicated video editor for my brand?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Yes, for mid to large packages, we assign a dedicated video editor to ensure consistent quality and brand voice across all your content.</div>
+                    </details>
+                    <details>
+                        <summary><span>Can you edit videos in bulk or large volumes?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+                        <div class="faq-content">Yes, we offer packages from 30 to 100 videos per month, with options like Authority Pro including 10 free videos for extra value.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="cta-shell">
+                    <h2 class="section-title">Ready to Scale Your Content?</h2>
+                    <p>Start by booking a free call today.</p>
+                    <a href="https://calendly.com/basemediaasales/30min" class="primary-button" target="_blank" rel="noopener noreferrer">Book a Free Strategy Call</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const mobileNav = document.querySelector(".minimal-nav");
+        const menuToggle = mobileNav?.querySelector(".mobile-fab-toggle");
+        const mobileMenuLinks = mobileNav?.querySelectorAll(".mobile-menu-link, .mobile-menu-cta");
+
+        const setupFaqAccordions = () => {
+            const faqItems = document.querySelectorAll(".faq-shell details");
+            if (!faqItems.length) return;
+
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const duration = prefersReducedMotion ? 0 : 340;
+
+            const stopAnimation = (item, panel) => {
+                if (item._faqFrame) { cancelAnimationFrame(item._faqFrame); item._faqFrame = null; }
+                if (item._faqHandler) { panel.removeEventListener("transitionend", item._faqHandler); item._faqHandler = null; }
+                panel.style.height = `${panel.offsetHeight}px`;
+            };
+
+            const openItem = (item, panel) => {
+                stopAnimation(item, panel);
+                item.open = true;
+                item.dataset.faqState = "opening";
+                if (!duration) { panel.style.height = "auto"; item.dataset.faqState = "open"; return; }
+                item._faqFrame = requestAnimationFrame(() => { panel.style.height = `${panel.scrollHeight}px`; });
+                const onEnd = (event) => {
+                    if (event.target !== panel || event.propertyName !== "height") return;
+                    panel.style.height = "auto"; item.dataset.faqState = "open";
+                    panel.removeEventListener("transitionend", onEnd); item._faqHandler = null;
+                };
+                item._faqHandler = onEnd;
+                panel.addEventListener("transitionend", onEnd);
+            };
+
+            const closeItem = (item, panel) => {
+                stopAnimation(item, panel);
+                item.dataset.faqState = "closing";
+                if (!duration) { panel.style.height = "0px"; item.open = false; item.dataset.faqState = "closed"; return; }
+                panel.style.height = `${panel.scrollHeight}px`;
+                panel.offsetHeight;
+                item._faqFrame = requestAnimationFrame(() => { panel.style.height = "0px"; });
+                const onEnd = (event) => {
+                    if (event.target !== panel || event.propertyName !== "height") return;
+                    item.open = false; item.dataset.faqState = "closed";
+                    panel.removeEventListener("transitionend", onEnd); item._faqHandler = null;
+                };
+                item._faqHandler = onEnd;
+                panel.addEventListener("transitionend", onEnd);
+            };
+
+            faqItems.forEach((item) => {
+                const summary = item.querySelector("summary");
+                const content = item.querySelector(".faq-content");
+                if (!summary || !content) return;
+                let panel = item.querySelector(".faq-panel");
+                if (!panel) {
+                    panel = document.createElement("div");
+                    panel.className = "faq-panel";
+                    content.parentNode.insertBefore(panel, content);
+                    panel.appendChild(content);
+                }
+                panel.style.height = item.open ? "auto" : "0px";
+                item.dataset.faqState = item.open ? "open" : "closed";
+                summary.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    const state = item.dataset.faqState || (item.open ? "open" : "closed");
+                    if (state === "open" || state === "opening") { closeItem(item, panel); }
+                    else { openItem(item, panel); }
+                });
+            });
+
+            window.addEventListener("resize", () => {
+                faqItems.forEach((item) => {
+                    const panel = item.querySelector(".faq-panel");
+                    if (!panel || !item.open) return;
+                    panel.style.height = "auto";
+                });
+            });
+        };
+
+        if (mobileNav && menuToggle) {
+            const closeMenu = () => {
+                mobileNav.classList.remove("menu-open");
+                document.body.classList.remove("menu-locked");
+                menuToggle.setAttribute("aria-expanded", "false");
+            };
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mobileNav.classList.toggle("menu-open");
+                document.body.classList.toggle("menu-locked", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+            mobileMenuLinks?.forEach((link) => { link.addEventListener("click", closeMenu); });
+            window.addEventListener("resize", () => { if (window.innerWidth > 768) closeMenu(); });
+            document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+        }
+
+        setupFaqAccordions();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9377a40ddc7f4e538defb99d43fb238c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

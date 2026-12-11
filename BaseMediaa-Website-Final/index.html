@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html data-bm-auto lang="en">
+<head><style id="bm-bg0">html{background:#000}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base Mediaa - YouTube Organic</title>
+    
+    
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+    <style type="text/css">@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(cf-fonts/s/instrument-serif/5.2.8/latin/400/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(cf-fonts/s/instrument-serif/5.2.8/latin/400/italic.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(cf-fonts/s/instrument-serif/5.2.8/latin-ext/400/italic.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}</style>
+    <script src="https://fast.wistia.com/player.js" async></script>
+    <script src="https://fast.wistia.com/embed/nmpimq6y4s.js" async type="module"></script>
+    <style>
+        wistia-player[media-id='nmpimq6y4s']:not(:defined) {
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/nmpimq6y4s/swatch');
+            display: block;
+            filter: blur(5px);
+        }
+
+        :root {
+            --bg: #000000;
+            --panel: rgba(255, 255, 255, 0.04);
+            --panel-strong: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f5f5f7;
+            --muted: #86868b;
+            --orange: #fb8815;
+            --navy: #1d224c;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Satoshi", "Inter", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.menu-locked { overflow: hidden; }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(90px);
+            opacity: 0.35;
+        }
+
+        body::before {
+            top: -160px; left: -180px; width: 420px; height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(251,136,21,0.7) 0%, transparent 58%), radial-gradient(circle at 70% 70%, rgba(29,34,76,0.65) 0%, transparent 60%);
+            animation: float-glow 16s ease-in-out infinite;
+        }
+
+        body::after {
+            right: -140px; bottom: 10%; width: 360px; height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(29,34,76,0.8) 0%, transparent 55%), radial-gradient(circle at 70% 70%, rgba(251,136,21,0.5) 0%, transparent 58%);
+            animation: float-glow 19s ease-in-out infinite reverse;
+        }
+
+        @keyframes float-glow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.08); }
+        }
+
+        main, footer { position: relative; z-index: 1; }
+
+        .minimal-nav {
+            position: relative; z-index: 10;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+            width: min(1200px, calc(100% - 32px)); min-height: 72px; margin: 0 auto;
+        }
+
+        .nav-logo { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
+
+        .nav-links { display: flex; align-items: center; gap: 8px; }
+
+        .minimal-nav .nav-link {
+            color: #fff; font-size: 14px; font-weight: 500; text-decoration: none;
+            letter-spacing: -0.02em; padding: 8px 10px; border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .minimal-nav .nav-link:hover { color: #fff; background: rgba(255,255,255,0.04); }
+
+        .book-call-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 42px; padding: 0 16px; border-radius: 10px;
+            background: var(--orange); color: #111;
+            font-size: 14px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none;
+        }
+
+        .mobile-fab-toggle {
+            display: none; flex-direction: column; align-items: center; justify-content: center;
+            width: 46px; height: 46px; padding: 0; margin-left: auto;
+            border: 1px solid rgba(251,136,21,0.22); border-radius: 14px;
+            background: linear-gradient(180deg, rgba(20,20,20,0.96), rgba(10,10,10,0.96));
+            box-shadow: 0 16px 30px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.05);
+            color: var(--orange); cursor: pointer;
+        }
+
+        .mobile-fab-toggle span {
+            display: block; width: 18px; height: 2px; margin: 2px 0;
+            border-radius: 999px; background: currentColor;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .minimal-nav.menu-open .mobile-fab-toggle span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+        .minimal-nav.menu-open .mobile-fab-toggle span:nth-child(2) { opacity: 0; }
+        .minimal-nav.menu-open .mobile-fab-toggle span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+        .mobile-menu {
+            display: none; max-height: 0; overflow: hidden; opacity: 0;
+            transition: max-height 0.28s ease, opacity 0.2s ease, padding 0.2s ease;
+        }
+
+        .mobile-menu-panel {
+            width: min(1200px, calc(100% - 32px)); margin: 0 auto; padding: 0;
+            border-radius: 18px; background: rgba(12,12,12,0.92);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            display: grid; gap: 6px;
+        }
+
+        .mobile-menu-link, .mobile-menu-cta {
+            display: block; padding: 14px 16px; color: var(--text);
+            text-decoration: none; font-size: 15px; font-weight: 500;
+            letter-spacing: -0.02em; border-radius: 12px;
+        }
+
+        .mobile-menu-link:hover, .mobile-menu-cta:hover { background: rgba(255,255,255,0.04); }
+
+        .mobile-menu-cta {
+            margin-top: 4px; background: var(--orange); color: #111; font-weight: 700; text-align: center;
+        }
+
+        .container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+        .narrow { width: min(860px, 100%); margin: 0 auto; }
+
+        section { position: relative; padding: 76px 0; }
+
+        .section-tag {
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-bottom: 16px; padding: 7px 12px; border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03); color: var(--text);
+            font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+        }
+
+        .section-title {
+            margin: 0 0 12px; text-align: center;
+            font-size: clamp(1.9rem, 3.2vw, 2.85rem); line-height: 1.02;
+            letter-spacing: -0.05em; font-weight: 500;
+        }
+
+        .section-copy {
+            margin: 0 auto; max-width: 640px;
+            color: var(--muted); text-align: center; font-size: 1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, var(--orange), var(--navy), var(--orange));
+            background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: var(--orange);
+            animation: text-shine 4s linear infinite;
+        }
+
+        .accent-serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--orange); }
+
+        @keyframes text-shine {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero {
+            min-height: calc(100vh - 72px); display: flex; align-items: center;
+            justify-content: center; padding-top: 44px; overflow: hidden;
+        }
+
+        .hero .glow-container {
+            position: absolute; top: 18%; left: 50%; transform: translate(-50%, -50%);
+            width: 620px; height: 420px; z-index: 0; pointer-events: none;
+        }
+
+        .hero .glow-sphere {
+            position: absolute; width: 100%; height: 100%;
+            border-radius: 50%; background: transparent;
+        }
+
+        .hero .glow-sphere::before {
+            content: ""; position: absolute; width: 200%; height: 200%;
+            top: -50%; left: -50%;
+            background: radial-gradient(circle at 30% 30%, rgba(251,136,21,0.5) 0%, transparent 40%), radial-gradient(circle at 70% 70%, rgba(29,34,76,0.6) 0%, transparent 40%);
+            animation: dance-glow 12s ease-in-out infinite; filter: blur(60px);
+        }
+
+        @keyframes dance-glow {
+            0%, 100% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 0.6; }
+            16% { transform: translate(30px,-40px) scale(1.1) rotate(45deg); opacity: 0.9; }
+            33% { transform: translate(-20px,-60px) scale(0.95) rotate(90deg); opacity: 0.5; }
+            50% { transform: translate(-50px,-20px) scale(1.05) rotate(180deg); opacity: 0.8; }
+            66% { transform: translate(20px,30px) scale(1.15) rotate(270deg); opacity: 1; }
+            83% { transform: translate(40px,-10px) scale(0.9) rotate(315deg); opacity: 0.7; }
+        }
+
+        .hero-content { position: relative; z-index: 1; text-align: center; }
+
+        .hero-title {
+            margin: 0 auto 16px; max-width: 860px;
+            font-size: clamp(2.55rem, 4.3vw, 3.75rem);
+            line-height: 1; letter-spacing: -0.05em; font-weight: 500;
+        }
+
+        .hero-subtitle {
+            max-width: 780px; margin: 0 auto 24px;
+            color: var(--muted); font-size: clamp(0.98rem, 1.6vw, 1.04rem);
+        }
+
+        .hero-video-shell {
+            position: relative; width: min(860px, 100%); margin: 0 auto 26px;
+            border-radius: 26px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.35);
+        }
+
+        .hero-video-shell::before { content: ""; display: block; padding-top: 56.25%; }
+
+        .hero-video-shell iframe, .hero-video-shell wistia-player {
+            position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+        .primary-button, .secondary-button {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 50px; padding: 0 22px; border-radius: 12px;
+            font-size: 14px; font-weight: 700; letter-spacing: -0.02em;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .primary-button { background: var(--orange); color: #111; box-shadow: 0 14px 30px rgba(251,136,21,0.2); }
+        .secondary-button { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text); }
+        .primary-button:hover, .secondary-button:hover { transform: translateY(-2px); }
+
+        .testimonials-grid { margin-top: 34px; column-count: 3; column-gap: 18px; }
+
+        .testimonial-card {
+            display: inline-block; width: 100%; margin: 0 0 18px; break-inside: avoid;
+            padding: 24px; border-radius: 22px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px); border-color: rgba(251,136,21,0.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        }
+
+        .testimonial-stars { margin-bottom: 14px; color: var(--orange); font-size: 1.12rem; letter-spacing: 0.2em; }
+        .testimonial-text { margin: 0 0 20px; color: rgba(255,255,255,0.88); font-size: 0.96rem; line-height: 1.65; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+        .avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, rgba(251,136,21,0.95), rgba(29,34,76,0.9));
+            flex-shrink: 0;
+        }
+
+        .author-meta { display: flex; flex-direction: column; gap: 2px; }
+        .author-meta strong { color: var(--text); font-size: 0.98rem; }
+        .author-meta span { color: var(--muted); font-size: 0.9rem; }
+
+        .case-studies-shell { display: grid; gap: 22px; margin-top: 34px; }
+
+        .case-card {
+            display: grid; grid-template-columns: minmax(0, 1.2fr) 280px; gap: 26px;
+            align-items: center; padding: 30px; border-radius: 26px;
+            background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .case-title {
+            margin: 0 0 16px; font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+            line-height: 1.1; letter-spacing: -0.03em; font-weight: 500;
+        }
+
+        .case-description { margin: 0 0 28px; color: var(--muted); font-size: 1rem; }
+        .short-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+        .stat-group { display: flex; flex-direction: column; gap: 4px; }
+        .stat-value { font-size: clamp(1.55rem, 2.4vw, 2.1rem); font-weight: 700; line-height: 1; }
+        .stat-label { color: var(--muted); font-size: 0.92rem; }
+
+        .case-video {
+            position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 24px;
+            overflow: hidden; background: #000;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        .case-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        .how-grid, .offers-grid { display: grid; gap: 22px; }
+
+        .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 36px; }
+
+        .how-card {
+            position: relative; padding: 28px 22px 24px; border-radius: 24px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .step-number {
+            display: inline-grid; place-items: center; width: 42px; height: 42px;
+            margin-bottom: 20px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), #ffb15c); color: #111;
+            font-weight: 800; box-shadow: 0 10px 20px rgba(251,136,21,0.25);
+        }
+
+        .how-icon { width: 128px; height: 128px; object-fit: contain; margin: 0 auto 20px; display: block; }
+        .how-card h3 { margin: 0 0 10px; font-size: 1.08rem; line-height: 1.25; font-weight: 500; }
+        .how-card p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+        .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 42px; }
+
+        .offer-card {
+            position: relative; padding: 34px; border-radius: 30px;
+            background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden; display: flex; flex-direction: column; min-height: 100%;
+        }
+
+        .offer-card::before {
+            content: ""; position: absolute; inset: auto -40px -60px auto;
+            width: 180px; height: 180px; border-radius: 50%;
+            filter: blur(60px); opacity: 0.25;
+        }
+
+        .offer-card.youtube::before { background: rgba(29,34,76,0.95); }
+        .offer-card.creatives::before { background: rgba(251,136,21,0.8); }
+
+        .offer-badge {
+            display: inline-flex; align-items: center; margin-bottom: 14px;
+            padding: 7px 12px; border-radius: 999px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.8); font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em;
+        }
+
+        .offer-card h3 { margin: 0 0 10px; font-size: clamp(1.55rem, 2.5vw, 2.15rem); line-height: 1.02; font-weight: 500; }
+        .offer-tagline { margin: 0 0 24px; color: var(--muted); max-width: 480px; }
+
+        .offer-features { list-style: none; padding: 0; margin: 0 0 26px; }
+
+        .offer-features li {
+            position: relative; padding-left: 18px; color: rgba(255,255,255,0.86); margin-bottom: 12px;
+        }
+
+        .offer-features li::before {
+            content: ""; position: absolute; top: 10px; left: 0;
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--orange); box-shadow: 0 0 0 4px rgba(251,136,21,0.15);
+        }
+
+        .offer-card .primary-button { width: 100%; margin-top: auto; }
+
+        #offers .section-title { max-width: 16ch; margin-left: auto; margin-right: auto; }
+
+        #offers .offers-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.14fr) minmax(0, 0.92fr); align-items: center; }
+        #offers .offer-card.side { margin-top: 36px; }
+
+        #offers .offer-card.featured {
+            padding: 42px 38px 38px; transform: translateY(-18px);
+            border-color: rgba(251,136,21,0.24);
+            background: linear-gradient(180deg, rgba(28,18,7,0.92), rgba(12,12,12,0.94)), rgba(255,255,255,0.05);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.36);
+        }
+
+        #offers .offer-card.featured .offer-badge {
+            background: rgba(251,136,21,0.16); border-color: rgba(251,136,21,0.28); color: #ffd7a8;
+        }
+
+        #offers .offer-card.starter::before { background: rgba(29,34,76,0.95); }
+        #offers .offer-card.featured::before { background: rgba(251,136,21,0.86); }
+        #offers .offer-card.authority::before { background: rgba(102,110,255,0.78); }
+
+        #offers .offer-features li.bonus-feature { color: #fff0d6; font-weight: 700; }
+        #offers .offer-features li.bonus-feature::before { background: #ffd07c; box-shadow: 0 0 0 4px rgba(255,208,124,0.18); }
+
+        .faq-shell { max-width: 860px; margin: 34px auto 0; display: grid; gap: 12px; }
+
+        .faq-shell details {
+            border-radius: 24px; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            overflow: hidden; transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+        }
+
+        .faq-shell details[open] { background: rgba(255,255,255,0.06); border-color: rgba(251,136,21,0.22); }
+
+        .faq-shell summary {
+            list-style: none; cursor: pointer; padding: 20px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 18px;
+            font-size: 18px; font-weight: 500; letter-spacing: -0.02em;
+            line-height: 1.5; transition: color 0.2s ease;
+        }
+
+        .faq-shell summary::-webkit-details-marker { display: none; }
+
+        .faq-panel {
+            height: 0; overflow: hidden;
+            transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1); will-change: height;
+        }
+
+        .faq-plus {
+            position: relative; width: 32px; height: 32px; border-radius: 50%;
+            flex-shrink: 0; border: 1px solid rgba(255,255,255,0.14);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .faq-plus::before, .faq-plus::after {
+            content: ""; position: absolute; top: 50%; left: 50%;
+            width: 12px; height: 2px; border-radius: 999px;
+            background: rgba(255,255,255,0.94);
+            transform: translate(-50%, -50%); transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+        .faq-shell details[open] .faq-plus::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg) scaleX(0); }
+
+        .faq-content {
+            padding: 0 24px 22px; color: rgba(255,255,255,0.72);
+            font-size: 15px; line-height: 1.65; max-width: 720px;
+            opacity: 0.78; transform: translateY(-8px);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+        }
+
+        .faq-shell details[open] .faq-content { opacity: 1; transform: translateY(0); }
+
+        .cta-shell { text-align: center; }
+        .cta-shell p { margin: 0 auto 26px; max-width: 620px; color: var(--muted); font-size: 1.05rem; }
+
+        @media (max-width: 1080px) {
+            .testimonials-grid { column-count: 2; }
+            .how-grid, .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #offers .offers-grid { grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr) minmax(0, 0.96fr); }
+            #offers .offer-card.side { margin-top: 28px; }
+            .case-card { grid-template-columns: minmax(0, 1fr) 240px; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            .minimal-nav { position: sticky; top: 0; background: rgba(0,0,0,0.95); border-bottom: 1px solid rgba(255,255,255,0.08); }
+            .nav-container { width: min(1200px, calc(100% - 20px)); min-height: 68px; gap: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+            .nav-logo { font-size: 12px; padding-top: 0; }
+            .mobile-fab-toggle, .mobile-menu { display: block; }
+            .mobile-fab-toggle { display: inline-flex; position: static; margin-left: auto; z-index: 4; }
+            .minimal-nav.menu-open .mobile-fab-toggle { background: linear-gradient(180deg, rgba(28,21,10,0.98), rgba(16,12,7,0.98)); border-color: rgba(251,136,21,0.45); }
+            .minimal-nav.menu-open .mobile-menu { max-height: 260px; opacity: 1; padding: 0 0 14px; }
+            .mobile-menu-panel { width: min(1200px, calc(100% - 20px)); padding: 10px; border-radius: 16px; background: linear-gradient(180deg, rgba(18,18,18,0.98), rgba(10,10,10,0.98)); box-shadow: 0 22px 44px rgba(0,0,0,0.34); gap: 8px; }
+            .nav-links { display: none; }
+            .book-call-btn { display: none; }
+            .mobile-menu-link, .mobile-menu-cta { padding: 14px 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); font-size: 14px; }
+            .mobile-menu-cta { margin-top: 2px; background: var(--orange); color: #111; font-weight: 700; text-align: center; border-color: rgba(251,136,21,0.2); }
+            .hero { min-height: auto; padding-top: 32px; padding-bottom: 36px; }
+            .hero .glow-container { width: 420px; height: 280px; top: 12%; }
+            .section-title { font-size: clamp(1.6rem, 7.6vw, 2.1rem); line-height: 1.05; }
+            .section-copy { max-width: 100%; font-size: 0.92rem; }
+            .section-tag { margin-bottom: 12px; font-size: 10px; }
+            .hero-title { max-width: 100%; font-size: clamp(1.85rem, 9.8vw, 2.75rem); }
+            .hero-subtitle { margin-bottom: 20px; font-size: 0.92rem; }
+            .hero-video-shell { width: 100%; margin-bottom: 22px; border-radius: 20px; }
+            .hero-actions .primary-button { width: min(100%, 340px); }
+            .testimonials-grid { column-count: 1; }
+            .case-card, .how-grid, .offers-grid { grid-template-columns: 1fr; }
+            #offers .offers-grid { grid-template-columns: 1fr; justify-items: center; }
+            #offers .offer-card { width: 100%; }
+            #offers .offer-card.side { width: calc(100% - 28px); margin-top: 0; }
+            #offers .offer-card.featured { width: 100%; padding: 30px 24px 28px; transform: none; }
+            .case-card { padding: 22px; gap: 20px; }
+            .case-video { max-width: 260px; margin: 0 auto; }
+            .testimonial-card, .how-card, .offer-card { padding: 20px; border-radius: 22px; }
+            #offers .offer-card.featured { padding: 30px 24px 28px; }
+            .testimonial-text { font-size: 0.92rem; }
+            .how-grid, .offers-grid { gap: 16px; }
+            .how-icon { width: 120px; height: 120px; }
+            .faq-shell { margin-top: 28px; gap: 10px; }
+        }
+
+        @media (max-width: 560px) {
+            .container { width: min(1200px, calc(100% - 20px)); }
+            section { padding: 52px 0; }
+            .hero-title { font-size: clamp(1.75rem, 10.5vw, 2.3rem); letter-spacing: -0.05em; }
+            .section-title { font-size: clamp(1.5rem, 7.4vw, 1.9rem); }
+            .nav-container { min-height: 64px; padding: 8px 0; }
+            .hero { padding-top: 24px; padding-bottom: 30px; }
+            .hero-video-shell { border-radius: 18px; }
+            .case-card { padding: 20px; }
+            .short-stats { gap: 16px; }
+            .testimonial-card, .how-card, .offer-card { padding: 18px; }
+            #offers .offer-card.side { width: calc(100% - 18px); }
+            #offers .offer-card.featured { padding: 26px 20px 24px; }
+            .how-icon { width: 112px; height: 112px; }
+            .faq-shell summary { padding: 18px 18px; font-size: 15px; }
+            .faq-content { padding: 0 18px 18px; }
+        }
+    </style>
+    <style>body::before, body::after { display: none !important; }</style>
+    <style>#case-studies{display:none;}</style>
+    <link rel="stylesheet" href="bm-assets/bm.css">
+    <script src="bm-assets/bm.js"></script>
+</head>
+<body>
+    <header class="minimal-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a class="nav-logo" href="index.html">BASEMEDIAA</a>
+        <nav class="nav-links" aria-label="Main links">
+            <a class="nav-link" href="index.html" aria-current="page">Home</a>
+            <a class="nav-link" href="process/index.html">Process</a>
+            <a class="nav-link" href="testimonials/index.html">Testimonials</a>
+        </nav>
+        <a href="https://calendly.com/basemediaasales/30min" class="book-call-btn" target="_blank" rel="noopener noreferrer">Book a Call</a>
+        <button class="mobile-fab-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-panel">
+            <a class="mobile-menu-link" href="index.html">Home</a>
+            <a class="mobile-menu-link" href="process/index.html">Process</a>
+            <a class="mobile-menu-link" href="testimonials/index.html">Testimonials</a>
+            <a class="mobile-menu-cta" href="https://calendly.com/basemediaasales/30min" target="_blank" rel="noopener noreferrer">Book a Call</a>
+        </div>
+    </div>
+</header>
+
+    <main>
+        <section class="hero">
+            <div class="glow-container"><div class="glow-sphere"></div></div>
+            <div class="container narrow hero-content">
+                <h1 class="hero-title">We Turn Your Videos Into Scroll-Stopping Machines That Bring You Clients <span class="highlight">24/7 on Automations</span></h1>
+                <p class="hero-subtitle">Ideation, Scripting, Editing, and SEO - You Just Record.</p>
+                <div class="hero-video-shell">
+                    <wistia-player media-id="nmpimq6y4s" aspect="1.7777777777777777"></wistia-player>
+                </div>
+                <div class="hero-actions">
+                    <a href="https://calendly.com/basemediaasales/30min" class="primary-button" target="_blank" rel="noopener noreferrer">Book a Call</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <div style="text-align:center;">
+                    <p class="section-tag">Client Testimonials</p>
+                    <h2 class="section-title">Trusted by creators &amp; brands</h2>
+                    <p class="section-copy">and there's a good reason why</p>
+                </div>
+                <div class="bm-rows" aria-label="featured clients">
+<a class="bm-row" href="testimonials/abdul-basit/index.html" data-bm style="--bm-d:0ms"><span class="bm-row-main"><span class="bm-row-name">Abdul Basit</span><span class="bm-row-co">TVM SOLUTION</span></span><span class="bm-row-cta">See Results <i>&rarr;</i></span><span class="bm-thumb"><span class="bm-thumb-in"><b>AB</b><img src="testimonials/img/abdul-basit.jpg" alt="" loading="lazy" onerror="this.remove()"></span></span></a>
+<a class="bm-row" href="testimonials/irfan-ahmad/index.html" data-bm style="--bm-d:70ms"><span class="bm-row-main"><span class="bm-row-name">Irfan Ahmad</span><span class="bm-row-co">SAAS FOUNDER</span></span><span class="bm-row-cta">See Results <i>&rarr;</i></span><span class="bm-thumb"><span class="bm-thumb-in"><b>IA</b><img src="testimonials/img/irfan-ahmad.jpg" alt="" loading="lazy" onerror="this.remove()"></span></span></a>
+<a class="bm-row" href="testimonials/ahmaad/index.html" data-bm style="--bm-d:140ms"><span class="bm-row-main"><span class="bm-row-name">Ahmaad</span><span class="bm-row-co">Air-BNB Client</span></span><span class="bm-row-cta">See Results <i>&rarr;</i></span><span class="bm-thumb"><span class="bm-thumb-in"><b>A</b><img src="testimonials/img/ahmaad.jpg" alt="" loading="lazy" onerror="this.remove()"></span></span></a>
+                </div>
+                <div class="bm-more"><a class="bm-btn" href="testimonials/index.html">See all testimonials</a></div>
+                <p class="bm-boxes-title">In their words</p>
+                <div class="testimonials-grid" aria-label="client testimonials">
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Assalamu alaikum, this is a feedback for BaseMediaa. We have worked with BaseMediaa for the last 3 months. Their services are amazing. They make great UGC ads. Highly recommend it from me."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Abdul Basit</strong><span>TVM SOLUTION</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Hello everyone, it&#x27;s me Irfan Ahmed, CEO and founder of Millionaze and a social media influencer. I hired Basemediaa to edit my videos, and they always come up with the exact video I have in mind. Basemediaa is the way to go. Highly recommended. Thank you so much."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Irfan Ahmad</strong><span>SAAS FOUNDER</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Working with Basemedia Editing Agency was an amazing experience. They created high quality content for my Airbnb brand that looks premium and highly professional. Their creativity and editing skills really helped me attract more attention and build trust with my audience."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Ahmaad</strong><span>Air-BNB Client</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"BaseMediaa has been instrumental in elevating our corporate communications. They have a sharp eye for detail and a professional approach to video editing that perfectly aligns with our brand identity. It&#x27;s rare to find a team that understands business messaging so well. We look forward to many more collaborations."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Elena Rodriguez</strong><span>Marketing Director, TechStream Solutions</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Well, hello guys, I&#x27;m a fitness coach. I just wanted to say that editing was a huge challenge for me I really had many issues in my work and then Basemediaa came and they edited my videos and they started performing really well And I&#x27;m really getting good feedback. So I always recommend you guys Basemediaa Just go and do your job by them. They are the best."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Josh</strong><span>FITNESS COACH</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"When we were preparing for our product launch, we needed fast, high-impact content that would grab attention immediately. BaseMediaa came through with creative, high-quality edits that played a huge part in our successful rollout. Their work ethic and creative vision are top-tier."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Jason Wu</strong><span>Co-Founder, SwiftFlow</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Bro, this is actually really good! I just watched the video and the editing is exactly what I was looking for. The pacing, transitions, and overall feel are on point. Great work!"</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Laurenthorizon</strong><span>Client</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Really liked the effort and attention to detail. The videos are looking great and the edits are on point! Keep up the amazing work!"</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Umesh Patel</strong><span>Client</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"Thank you so much dude, that was extremely fast, wow! Both are very good actually."</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Pedro</strong><span>Client</span></div></div>
+</article>
+<article class="testimonial-card">
+<div class="testimonial-stars">★★★★★</div>
+<p class="testimonial-text">"You know how social media works. Smooth videos, dynamic and fast, great use of captions, they&#x27;re clear and engaging. The pacing is really good and keeps the viewer hooked. Strong content choices and hooks, good attention to detail. Overall great work, keep it up!"</p>
+<div class="testimonial-author"><span class="avatar" aria-hidden="true"></span><div class="author-meta"><strong>Youssef</strong><span>Client</span></div></div>
+</article>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <div style="text-align:center;">
+                    <h2 class="section-title">Our work</h2>
+                    <p class="section-copy">Latest Shorts from @Basemediaa.</p>
+                </div>
+                <div class="bm-collage">
+<article class="bm-frame" data-bm style="--bm-d:0ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/JFj4d7xyr5I?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 16">
+                                <img src="https://i.ytimg.com/vi/JFj4d7xyr5I/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 16" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:80ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/GLcs07WsD8M?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 12">
+                                <img src="https://i.ytimg.com/vi/GLcs07WsD8M/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 12" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:160ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/tBaF1NUBntU?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 8">
+                                <img src="https://i.ytimg.com/vi/tBaF1NUBntU/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 8" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:0ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/-9SlVvxle8A?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 6">
+                                <img src="https://i.ytimg.com/vi/-9SlVvxle8A/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 6" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:80ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/4xhIHQ2WlmA?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 2">
+                                <img src="https://i.ytimg.com/vi/4xhIHQ2WlmA/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 2" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:160ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/66U0cXOJ-WU?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 14">
+                                <img src="https://i.ytimg.com/vi/66U0cXOJ-WU/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 14" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:0ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/2PWaIyisnuY?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 13">
+                                <img src="https://i.ytimg.com/vi/2PWaIyisnuY/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 13" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:80ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/lLWfMioc4n0?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 9">
+                                <img src="https://i.ytimg.com/vi/lLWfMioc4n0/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 9" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:160ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/zryLQ2z95uU?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 7">
+                                <img src="https://i.ytimg.com/vi/zryLQ2z95uU/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 7" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:0ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/jgZDHLC5iNg?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 3">
+                                <img src="https://i.ytimg.com/vi/jgZDHLC5iNg/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 3" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:80ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/KrS-i_rywm0?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 1">
+                                <img src="https://i.ytimg.com/vi/KrS-i_rywm0/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 1" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:160ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/SDiXGDe9dAw?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 15">
+                                <img src="https://i.ytimg.com/vi/SDiXGDe9dAw/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 15" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:0ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/tXGNU-Kc1uQ?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 11">
+                                <img src="https://i.ytimg.com/vi/tXGNU-Kc1uQ/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 11" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:80ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/WXYMf-ZMOcw?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 10">
+                                <img src="https://i.ytimg.com/vi/WXYMf-ZMOcw/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 10" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame" data-bm style="--bm-d:160ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/FxfRZmYurto?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 5">
+                                <img src="https://i.ytimg.com/vi/FxfRZmYurto/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 5" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+<article class="bm-frame bm-b" data-bm style="--bm-d:0ms"><button class="video-poster" type="button" data-embed="https://www.youtube.com/embed/tTAPHL2EBQs?iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;playsinline=1&amp;autoplay=1&amp;color=white" aria-label="Play Basemediaa short Video Editing VIDEO 4">
+                                <img src="https://i.ytimg.com/vi/tTAPHL2EBQs/hqdefault.jpg" alt="Basemediaa short Video Editing VIDEO 4" loading="lazy" decoding="async">
+                                <span class="play-badge" aria-hidden="true"></span>
+                            </button></article>
+</div>
+            </div>
+        </section>
+
+        <section id="offers">
+            <div class="container">
+                <div style="text-align:center;">
+                    <p class="section-tag">Our Offers</p>
+                    <h2 class="section-title">We specialize in what we do. We deliver it exceptionally well.</h2>
+                </div>
+                <div class="offers-grid">
+                    <article class="offer-card starter side">
+                        <div class="offer-badge">Most Popular</div>
+                        <h3>Starter Spark</h3>
+                        <p class="offer-tagline">Perfect for beginners &amp; new creators</p>
+                        <ul class="offer-features">
+                            <li>Professional editing with smooth cuts &amp; clean flow</li>
+                            <li>Optimized for social media platforms (Reels, Shorts, TikTok)</li>
+                            <li>Basic color correction &amp; music integration</li>
+                            <li>Simple captions for clarity and engagement</li>
+                            <li>Monthly reporting to track content performance</li>
+                            <li>Consistent content to kickstart your brand presence</li>
+                        </ul>
+                        <a href="#contact" class="primary-button">Get Started</a>
+                    </article>
+                    <article class="offer-card featured">
+                        <div class="offer-badge">Clients Favourite</div>
+                        <h3>Growth Accelerator</h3>
+                        <p class="offer-tagline">Ideal for brands ready to scale quickly</p>
+                        <ul class="offer-features">
+                            <li>Includes everything in Starter Spark +</li>
+                            <li>High-quality video edits with attention to detail</li>
+                            <li>Dedicated video editor assigned for consistent output</li>
+                            <li>Priority editing &amp; faster turnaround</li>
+                            <li>Enhanced storytelling &amp; pacing</li>
+                            <li>Engaging captions with stronger hooks</li>
+                            <li>Optimized edits to improve reach &amp; audience retention</li>
+                            <li>Monthly reporting to track progress &amp; results</li>
+                        </ul>
+                        <a href="#contact" class="primary-button">Get Started</a>
+                    </article>
+                    <article class="offer-card authority side">
+                        <div class="offer-badge">In Demand</div>
+                        <h3>Authority Pro</h3>
+                        <p class="offer-tagline">Ultimate package for brands aiming to dominate</p>
+                        <ul class="offer-features">
+                            <li>Includes everything in Growth Accelerator +</li>
+                            <li>High-quality, dedicated video edits for maximum impact</li>
+                            <li>Proven winning video scripts provided for better engagement</li>
+                            <li>Fastest priority editing &amp; turnaround</li>
+                            <li>Advanced editing techniques: dynamic cuts &amp; professional transitions</li>
+                            <li>Premium color grading &amp; music design</li>
+                            <li>High-converting hooks &amp; viral-style edits</li>
+                            <li>Consistent brand identity across all videos</li>
+                            <li>Monthly performance reporting to track every video's progress</li>
+                            <li class="bonus-feature">10 VIDEOS FREE - extra value boost to maximize your content library!</li>
+                        </ul>
+                        <a href="#contact" class="primary-button">Get Started</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="cta-shell">
+                    <h2 class="section-title">Ready to Scale Your Content?</h2>
+                    <p>Start by booking a free call today.</p>
+                    <a href="https://calendly.com/basemediaasales/30min" class="primary-button" target="_blank" rel="noopener noreferrer">Book a Free Strategy Call</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const mobileNav = document.querySelector(".minimal-nav");
+        const menuToggle = mobileNav?.querySelector(".mobile-fab-toggle");
+        const mobileMenuLinks = mobileNav?.querySelectorAll(".mobile-menu-link, .mobile-menu-cta");
+
+        const setupFaqAccordions = () => {
+            const faqItems = document.querySelectorAll(".faq-shell details");
+            if (!faqItems.length) return;
+
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const duration = prefersReducedMotion ? 0 : 340;
+
+            const stopAnimation = (item, panel) => {
+                if (item._faqFrame) { cancelAnimationFrame(item._faqFrame); item._faqFrame = null; }
+                if (item._faqHandler) { panel.removeEventListener("transitionend", item._faqHandler); item._faqHandler = null; }
+                panel.style.height = `${panel.offsetHeight}px`;
+            };
+
+            const openItem = (item, panel) => {
+                stopAnimation(item, panel);
+                item.open = true;
+                item.dataset.faqState = "opening";
+                if (!duration) { panel.style.height = "auto"; item.dataset.faqState = "open"; return; }
+                item._faqFrame = requestAnimationFrame(() => { panel.style.height = `${panel.scrollHeight}px`; });
+                const onEnd = (event) => {
+                    if (event.target !== panel || event.propertyName !== "height") return;
+                    panel.style.height = "auto"; item.dataset.faqState = "open";
+                    panel.removeEventListener("transitionend", onEnd); item._faqHandler = null;
+                };
+                item._faqHandler = onEnd;
+                panel.addEventListener("transitionend", onEnd);
+            };
+
+            const closeItem = (item, panel) => {
+                stopAnimation(item, panel);
+                item.dataset.faqState = "closing";
+                if (!duration) { panel.style.height = "0px"; item.open = false; item.dataset.faqState = "closed"; return; }
+                panel.style.height = `${panel.scrollHeight}px`;
+                panel.offsetHeight;
+                item._faqFrame = requestAnimationFrame(() => { panel.style.height = "0px"; });
+                const onEnd = (event) => {
+                    if (event.target !== panel || event.propertyName !== "height") return;
+                    item.open = false; item.dataset.faqState = "closed";
+                    panel.removeEventListener("transitionend", onEnd); item._faqHandler = null;
+                };
+                item._faqHandler = onEnd;
+                panel.addEventListener("transitionend", onEnd);
+            };
+
+            faqItems.forEach((item) => {
+                const summary = item.querySelector("summary");
+                const content = item.querySelector(".faq-content");
+                if (!summary || !content) return;
+                let panel = item.querySelector(".faq-panel");
+                if (!panel) {
+                    panel = document.createElement("div");
+                    panel.className = "faq-panel";
+                    content.parentNode.insertBefore(panel, content);
+                    panel.appendChild(content);
+                }
+                panel.style.height = item.open ? "auto" : "0px";
+                item.dataset.faqState = item.open ? "open" : "closed";
+                summary.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    const state = item.dataset.faqState || (item.open ? "open" : "closed");
+                    if (state === "open" || state === "opening") { closeItem(item, panel); }
+                    else { openItem(item, panel); }
+                });
+            });
+
+            window.addEventListener("resize", () => {
+                faqItems.forEach((item) => {
+                    const panel = item.querySelector(".faq-panel");
+                    if (!panel || !item.open) return;
+                    panel.style.height = "auto";
+                });
+            });
+        };
+
+        if (mobileNav && menuToggle) {
+            const closeMenu = () => {
+                mobileNav.classList.remove("menu-open");
+                document.body.classList.remove("menu-locked");
+                menuToggle.setAttribute("aria-expanded", "false");
+            };
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mobileNav.classList.toggle("menu-open");
+                document.body.classList.toggle("menu-locked", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+            mobileMenuLinks?.forEach((link) => { link.addEventListener("click", closeMenu); });
+            window.addEventListener("resize", () => { if (window.innerWidth > 768) closeMenu(); });
+            document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+        }
+
+        setupFaqAccordions();
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9377a40ddc7f4e538defb99d43fb238c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
